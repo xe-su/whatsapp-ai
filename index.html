@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp AI Receptionist — 24/7 Auto Reply for Clinics & Businesses</title>
+  <meta name="description" content="Apke clinic ya business ke liye 24/7 WhatsApp AI receptionist. Leads miss mat karo. Setup in 3 days. ₹4,999/month se shuru." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: #f0f0f0; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+      padding: 60px 20px 80px;
+      text-align: center;
+      border-bottom: 1px solid #25d366;
+    }
+    .badge {
+      display: inline-block;
+      background: #25d36622;
+      color: #25d366;
+      border: 1px solid #25d366;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .hero h1 span { color: #25d366; }
+    .hero p {
+      font-size: 18px;
+      color: #aaa;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #25d366;
+      color: #000;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px #25d36644;
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px #25d36666; }
+    .price-note { margin-top: 16px; color: #777; font-size: 14px; }
+
+    /* Pain points */
+    .pain { background: #111; padding: 60px 20px; }
+    .pain h2 { text-align: center; font-size: 28px; margin-bottom: 40px; color: #fff; }
+    .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+    .pain-card {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .pain-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .pain-card h3 { font-size: 17px; color: #fff; margin-bottom: 8px; }
+    .pain-card p { font-size: 14px; color: #888; line-height: 1.5; }
+
+    /* How it works */
+    .how { padding: 60px 20px; background: #0f0f0f; }
+    .how h2 { text-align: center; font-size: 28px; margin-bottom: 48px; color: #fff; }
+    .steps { display: flex; flex-direction: column; gap: 32px; max-width: 700px; margin: 0 auto; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #25d366; color: #000;
+      font-weight: 800; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text h3 { font-size: 18px; color: #fff; margin-bottom: 6px; }
+    .step-text p { font-size: 14px; color: #888; line-height: 1.5; }
+
+    /* Demo chat */
+    .demo { background: #111; padding: 60px 20px; }
+    .demo h2 { text-align: center; font-size: 28px; margin-bottom: 40px; color: #fff; }
+    .chat-window {
+      max-width: 400px; margin: 0 auto;
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #222;
+    }
+    .chat-header {
+      background: #075e54;
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chat-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .chat-header-info h4 { color: #fff; font-size: 15px; }
+    .chat-header-info p { color: #9de3d0; font-size: 12px; }
+    .chat-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .msg {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .msg.bot {
+      background: #2a2a2a;
+      color: #eee;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      background: #005c4b;
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-time { font-size: 10px; color: #666; text-align: right; margin-top: 4px; }
+
+    /* Pricing */
+    .pricing { padding: 60px 20px; background: #0f0f0f; }
+    .pricing h2 { text-align: center; font-size: 28px; margin-bottom: 40px; color: #fff; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .plan {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 32px 24px;
+    }
+    .plan.popular {
+      border-color: #25d366;
+      position: relative;
+    }
+    .popular-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: #25d366; color: #000;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 16px; border-radius: 20px;
+    }
+    .plan h3 { font-size: 20px; color: #fff; margin-bottom: 8px; }
+    .plan .price { font-size: 36px; font-weight: 800; color: #25d366; margin-bottom: 4px; }
+    .plan .price span { font-size: 16px; font-weight: 400; color: #888; }
+    .plan .setup { font-size: 13px; color: #666; margin-bottom: 24px; }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .plan ul li { font-size: 14px; color: #aaa; display: flex; gap: 8px; }
+    .plan ul li::before { content: "✓"; color: #25d366; flex-shrink: 0; }
+
+    /* CTA section */
+    .cta-section {
+      background: linear-gradient(135deg, #0a2e1a, #0f0f0f);
+      padding: 80px 20px;
+      text-align: center;
+      border-top: 1px solid #25d36633;
+    }
+    .cta-section h2 { font-size: 32px; color: #fff; margin-bottom: 16px; }
+    .cta-section p { color: #888; margin-bottom: 36px; font-size: 16px; }
+
+    /* Footer */
+    footer { background: #0a0a0a; padding: 24px; text-align: center; color: #555; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">🤖 Powered by AI — 24/7 Active</div>
+    <h1>Apke business ke liye<br /><span>24/7 WhatsApp Receptionist</span></h1>
+    <p>Raat 11 baje aaye lead? Sunday ko patient ne message kiya? Koi reply nahi mila?<br />Ab nahi hoga. AI khud reply karega — instantly.</p>
+    <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20know%20about%20WhatsApp%20AI%20for%20my%20business" class="cta-btn">Free Demo Dekho →</a>
+    <p class="price-note">Setup fee: ₹35,000 (one-time) &nbsp;|&nbsp; Monthly: ₹4,999/mo onwards</p>
+  </section>
+
+  <!-- Pain -->
+  <section class="pain">
+    <h2>Ye problem aapko pehchaan aati hai?</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="icon">😴</div>
+        <h3>Raat ke messages miss ho jaate hain</h3>
+        <p>Lead aaya, 10 minute mein competitor ne reply kar diya. Aapka number block.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">🗓️</div>
+        <h3>Appointment booking ek pain hai</h3>
+        <p>Staff ka time aadha "kab aana hai" messages mein chala jaata hai.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">📉</div>
+        <h3>Follow-up nahi hota</h3>
+        <p>Jo lead aaya tha, usse koi wapas contact nahi kiya. Paise gaye.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">🤯</div>
+        <h3>DIY tools setup mein 40+ hours</h3>
+        <p>WATI, AiSensy — powerful hain, lekin setup aur management ke liye technical team chahiye.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <h2>Kaise kaam karta hai?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h3>Onboarding call (30 min)</h3>
+          <p>Aapka business samjhte hain — clinic hai, real estate hai, coaching hai. Bot ko aapki language mein train karte hain.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h3>Bot build + test (2–3 din)</h3>
+          <p>WhatsApp Business API connect karte hain. Bot set karte hain — FAQs, appointment booking, lead capture, human handoff.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h3>Go live — aap relax karo</h3>
+          <p>Bot 24/7 active. Leads Google Sheet mein save hoti hain. Important messages aapko forward hote hain.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h3>Monthly check-in + improvements</h3>
+          <p>Hum har mahine bot improve karte rehte hain based on actual conversations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo chat -->
+  <section class="demo">
+    <h2>Aise dikhta hai live mein</h2>
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-avatar">🏥</div>
+        <div class="chat-header-info">
+          <h4>Dr. Sharma Clinic</h4>
+          <p>Online ● AI Receptionist</p>
+        </div>
+      </div>
+      <div class="chat-body">
+        <div class="msg user">Hello, appointment leni hai</div>
+        <div class="msg bot">
+          Namaste! 😊 Dr. Sharma Clinic mein aapka swagat hai.<br /><br />
+          Kaunsi appointment chahiye?<br />
+          1️⃣ General Checkup<br />
+          2️⃣ Follow-up Visit<br />
+          3️⃣ Lab Test
+          <div class="msg-time">10:42 PM ✓✓</div>
+        </div>
+        <div class="msg user">1</div>
+        <div class="msg bot">
+          Bilkul! General checkup ke liye — kaunsa din prefer karenge?<br /><br />
+          Available slots:<br />
+          📅 Kal (Thursday): 10am, 2pm, 4pm<br />
+          📅 Friday: 11am, 3pm
+          <div class="msg-time">10:42 PM ✓✓</div>
+        </div>
+        <div class="msg user">Kal 4 baje</div>
+        <div class="msg bot">
+          ✅ Done! Appointment confirmed:<br /><br />
+          📅 Thursday, 10am–4pm slot<br />
+          🏥 Dr. Sharma Clinic<br />
+          📞 Confirmation aapko milega<br /><br />
+          Agar koi bhi doubt ho, yahan message kar sakte hain. 🙏
+          <div class="msg-time">10:43 PM ✓✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <h2>Simple Pricing</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">₹4,999 <span>/month</span></div>
+        <div class="setup">+ ₹25,000 one-time setup</div>
+        <ul>
+          <li>24/7 auto reply</li>
+          <li>Lead capture → Google Sheet</li>
+          <li>Basic appointment booking</li>
+          <li>Human handoff option</li>
+          <li>Monthly report</li>
+        </ul>
+      </div>
+      <div class="plan popular">
+        <div class="popular-badge">Most Popular</div>
+        <h3>Growth</h3>
+        <div class="price">₹7,999 <span>/month</span></div>
+        <div class="setup">+ ₹35,000 one-time setup</div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Broadcast to opted-in list</li>
+          <li>CRM sync (Notion/Airtable)</li>
+          <li>Custom bot personality</li>
+          <li>Bi-weekly improvements</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-section">
+    <h2>Pehle mahine ₹999 mein try karo</h2>
+    <p>No contract. Cancel anytime. Setup 3 din mein. Pehle demo free.</p>
+    <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20try%20the%20WhatsApp%20AI%20for%20my%20business" class="cta-btn">WhatsApp pe Contact Karo →</a>
+  </section>
+
+  <footer>
+    <p>© 2026 · WhatsApp AI Receptionist · Managed Service · India</p>
+  </footer>
+
+</body>
+</html>
